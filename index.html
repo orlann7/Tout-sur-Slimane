@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Site sur Slimane</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f0f5;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background: #222;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+    nav a {
+      color: #ddd;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #fff;
+    }
+    section {
+      background: white;
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      color: #222;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+    iframe {
+      width: 100%;
+      height: 360px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+    .quiz button {
+      background-color: #222;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      margin: 6px 8px 12px 0;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+    .quiz button:hover {
+      background-color: #444;
+    }
+    #resultat {
+      font-weight: bold;
+      margin-top: 15px;
+      font-size: 1.2em;
+      color: #007700;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #222;
+      color: white;
+      margin-top: 40px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Tout savoir sur Slimane 🎤</h1>
+  <nav>
+    <a href="#bio">Biographie</a>
+    <a href="#photos">Photos</a>
+    <a href="#video">Vidéo</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+</header>
+
+<section id="bio">
+  <h2>Biographie complète</h2>
+  <p><strong>Slimane Nebchi</strong>, connu simplement comme <em>Slimane</em>, est un chanteur, auteur-compositeur et acteur français d'origine algérienne, né le 13 octobre 1989 à Chelles (Seine-et-Marne).</p>
+  <p>Il est révélé au grand public en 2016 en remportant la saison 5 de l’émission <strong>The Voice : La Plus Belle Voix</strong>. Après cette victoire, il sort plusieurs albums à succès, dont <em>À bout de rêves</em> et <em>Solune</em>.</p>
+  <p>Slimane est également connu pour son duo avec Vitaa, avec qui il a sorti l’album <em>VersuS</em> en 2019, certifié disque de diamant. Ils collaborent souvent ensemble sur des morceaux très populaires.</p>
+  <p>En 2024, Slimane représente la France à l’Eurovision avec sa chanson <strong>"Mon Amour"</strong>, qui a marqué les esprits par sa puissance vocale et sa sensibilité.</p>
+  <p>En plus de la musique, Slimane s'est aussi aventuré dans la comédie et participe régulièrement à des émissions de télévision.</p>
+</section>
+
+<section id="photos">
+  <h2>Photos de Slimane</h2>
+  <img src="https://www.rfm.fr/media/news/thumb/202403/slimane_monamour.jpg" alt="Slimane Eurovision 2024" />
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Slimane_Nebchi_NRJ_Music_Awards_2018.jpg/800px-Slimane_Nebchi_NRJ_Music_Awards_2018.jpg" alt="Slimane NRJ Music Awards" />
+</section>
+
+<section id="video">
+  <h2>Vidéo officielle : "Mon Amour" (Eurovision 2024)</h2>
+  <iframe src="https://www.youtube.com/embed/3R2_F3fF2FQ" allowfullscreen></iframe>
+</section>
+
+<section id="quiz">
+  <h2>Quiz : Connais-tu Slimane ?</h2>
+  <div class="quiz">
+    <p><strong>1. En quelle année Slimane a-t-il gagné The Voice ?</strong></p>
+    <button onclick="checkAnswer(1, 'a')">a) 2014</button>
+    <button onclick="checkAnswer(1, 'b')">b) 2016</button>
+    <button onclick="checkAnswer(1, 'c')">c) 2019</button>
+
+    <p><strong>2. Quel est le titre de la chanson qu'il a chantée à l'Eurovision 2024 ?</strong></p>
+    <button onclick="checkAnswer(2, 'a')">a) Mon Amour</button>
+    <button onclick="checkAnswer(2, 'b')">b) J’en rêve encore</button>
+    <button onclick="checkAnswer(2, 'c')">c) Versus</button>
+
+    <p><strong>3. Avec quelle artiste Slimane a-t-il fait un duo célèbre ?</strong></p>
+    <button onclick="checkAnswer(3, 'a')">a) Amel Bent</button>
+    <button onclick="checkAnswer(3, 'b')">b) Vitaa</button>
+    <button onclick="checkAnswer(3, 'c')">c) Zaho</button>
+
+    <p id="resultat"></p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 - Site réalisé en SNT par [Ton Prénom]</p>
+</footer>
+
+<script>
+  let score = 0;
+  let questionsRépondues = {};
+
+  function checkAnswer(question, reponse) {
+    if (questionsRépondues[question]) return; // éviter double réponse
+    const bonnesRéponses = {
+      1: 'b',
+      2: 'a',
+      3: 'b'
+    };
+    if (reponse === bonnesRéponses[question]) {
+      score++;
+    }
+    questionsRépondues[question] = true;
+
+    if (Object.keys(questionsRépondues).length === 3) {
+      document.getElementById('resultat').textContent = "Tu as obtenu " + score + " / 3 bonnes réponses. Bravo ! 🎉";
+    }
+  }
+</script>
+
+</body>
+</html>
